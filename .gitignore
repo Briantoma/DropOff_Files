@@ -1,0 +1,7 @@
+.DS_Store
+dist/
+graft/
+.claude/
+CLAUDE.md
+docs/
+.ignore

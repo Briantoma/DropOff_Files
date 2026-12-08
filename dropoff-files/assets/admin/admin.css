@@ -1,0 +1,286 @@
+/* DropOff Files admin: the Files box of a drop-off. */
+
+.dof-admin-total {
+	padding-bottom: 12px;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.dof-admin-toggles {
+	margin: 10px 0 4px;
+}
+
+.dof-admin-sort {
+	margin-left: 16px;
+	white-space: nowrap;
+}
+
+.dof-admin-uploader {
+	border-bottom: 1px solid #dcdcde;
+}
+
+.dof-admin-uploader summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 12px;
+	padding: 12px 0;
+	cursor: pointer;
+	font-size: 14px;
+}
+
+.dof-admin-uploader summary::before {
+	content: "▸";
+	color: #646970;
+}
+
+.dof-admin-uploader[open] summary::before {
+	content: "▾";
+}
+
+.dof-admin-uploader summary::-webkit-details-marker {
+	display: none;
+}
+
+.dof-admin-body {
+	padding: 0 0 16px 18px;
+}
+
+.dof-admin-link {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+}
+
+/* Gallery: a picture (or its type) with its name, size, date and comment under it. */
+.dof-admin-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	gap: 16px;
+	margin: 12px 0;
+}
+
+.dof-admin-card {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	margin: 0;
+	min-width: 0;
+}
+
+.dof-admin-thumb {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 1;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: 4px;
+	background: #f0f0f1;
+	overflow: hidden;
+}
+
+button.dof-admin-thumb {
+	cursor: zoom-in;
+}
+
+.dof-admin-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.dof-admin-type {
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	color: #646970;
+}
+
+.dof-admin-name {
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.dof-admin-file-comment {
+	margin: 2px 0;
+	padding: 6px 8px;
+	border-left: 3px solid #72aee6;
+	background: #f6f7f7;
+	overflow-wrap: anywhere;
+}
+
+.dof-admin-card .dof-admin-danger {
+	align-self: flex-start;
+}
+
+.dof-viewer {
+	max-width: 100vw;
+	max-height: 100vh;
+	width: 100vw;
+	height: 100vh;
+	margin: 0;
+	padding: 16px;
+	border: 0;
+	background: #101214; /* Opaque: the picture alone, its colours true. */
+	color: #f0f0f1;
+}
+
+.dof-viewer[open] {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+}
+
+.dof-viewer::backdrop {
+	background: transparent;
+}
+
+.dof-viewer figure {
+	user-select: none;
+	-webkit-user-select: none;
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	cursor: zoom-out;
+}
+
+.dof-viewer img {
+	max-width: 100%;
+	max-height: calc(100vh - 150px);
+	object-fit: contain;
+}
+
+.dof-viewer figcaption {
+	max-width: 720px;
+	text-align: center;
+	color: #c3c4c7;
+	overflow-wrap: anywhere;
+}
+
+.dof-viewer-comment {
+	display: block;
+	margin-top: 6px;
+	color: #fff;
+	font-size: 15px;
+	white-space: pre-line;
+}
+
+.dof-viewer-comment[hidden],
+.dof-viewer-nav[hidden] {
+	display: none;
+}
+
+.dof-viewer-nav,
+.dof-viewer-close {
+	flex-shrink: 0;
+	width: 44px;
+	height: 44px;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.14);
+	color: #fff;
+	font: 28px/1 system-ui, sans-serif;
+	cursor: pointer;
+}
+
+.dof-viewer-close {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+}
+
+.dof-admin-danger,
+.dof-admin-danger.button-link {
+	color: #b32d2e;
+}
+
+.dof-admin-comment {
+	white-space: normal;
+}
+
+.dof-zip {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 10px 0;
+}
+
+.dof-zip progress {
+	width: 200px;
+}
+
+.dof-zip [hidden] {
+	display: none;
+}
+
+
+/* Falling decoration box and its reframing window */
+
+.dof-deco-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.dof-deco-preview {
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: #f0f0f1;
+}
+
+.dof-deco-row .button-link {
+	margin-left: 6px;
+}
+
+.dof-reframe {
+	padding: 20px 24px;
+	border: 0;
+	border-radius: 8px;
+	max-width: calc(100vw - 32px);
+}
+
+.dof-reframe::backdrop {
+	background: rgba(0, 0, 0, 0.6);
+}
+
+.dof-reframe h2 {
+	margin: 0 0 4px;
+}
+
+.dof-reframe canvas {
+	display: block;
+	width: 320px;
+	max-width: 100%;
+	height: auto;
+	margin: 12px auto;
+	background: #1d2327;
+	cursor: grab;
+	touch-action: none;
+}
+
+.dof-reframe canvas:active {
+	cursor: grabbing;
+}
+
+.dof-reframe-zoom {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.dof-reframe-zoom input {
+	flex: 1;
+}
+
+.dof-reframe-buttons {
+	margin: 16px 0 0;
+	text-align: right;
+}

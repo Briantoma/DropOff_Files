@@ -1,0 +1,474 @@
+/* DropOff Files public page: plain dark style, system fonts only (no third-party resource). */
+
+:root {
+	color-scheme: dark;
+	--bg: #111;
+	--panel: #1c1c1c;
+	--line: #333;
+	--text: #e8e8e8;
+	--muted: #9a9a9a;
+	--accent: #fff;
+	--error: #ff7b72;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--bg);
+	color: var(--text);
+	font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+}
+
+.dof-confetti {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	opacity: 0.6;
+}
+
+.dof-page {
+	position: relative; /* Above the confetti. */
+	max-width: 760px;
+	margin: 0 auto;
+	padding: 40px 16px 64px;
+}
+
+.dof-centered {
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+
+h1 {
+	font-size: 1.75rem;
+	line-height: 1.2;
+	margin: 0 0 12px;
+	overflow-wrap: anywhere;
+}
+
+h2 {
+	font-size: 1.1rem;
+	margin: 0 0 8px;
+}
+
+.dof-intro,
+.dof-hint,
+.dof-personal p {
+	color: var(--muted);
+}
+
+.dof-intro {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+section {
+	margin-top: 32px;
+}
+
+.dof-name p {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+a {
+	color: var(--accent);
+}
+
+label {
+	display: block;
+	margin-bottom: 6px;
+}
+
+.dof-row {
+	display: flex;
+	gap: 8px;
+}
+
+input[type="text"],
+input[type="password"] {
+	flex: 1;
+	min-width: 0;
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	background: var(--panel);
+	color: var(--text);
+	font: inherit;
+}
+
+input:focus,
+.dof-button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+}
+
+.dof-button {
+	padding: 10px 16px;
+	border: 0;
+	border-radius: 6px;
+	background: var(--accent);
+	color: #000;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.dof-error {
+	color: var(--error);
+	margin: 8px 0 0;
+}
+
+.dof-hint {
+	font-size: 0.875rem;
+	margin: 6px 0 0;
+}
+
+.dof-personal {
+	padding: 16px;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+}
+
+.dof-password {
+	width: 100%;
+	max-width: 360px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.dof-password label {
+	margin: 0;
+	color: var(--muted);
+}
+
+/* Upload area */
+
+.dof-drop {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 28px 16px;
+	border: 2px dashed var(--line);
+	border-radius: 10px;
+	text-align: center;
+	cursor: pointer;
+	margin: 0;
+}
+
+.dof-drop.is-over,
+.dof-drop:hover,
+.dof-drop:focus-within {
+	border-color: var(--accent);
+}
+
+.dof-dragging::after {
+	content: "";
+	position: fixed;
+	inset: 8px;
+	border: 3px dashed var(--accent);
+	border-radius: 14px;
+	pointer-events: none; /* The drop lands on the page underneath. */
+	z-index: 10;
+}
+
+.dof-drop input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+}
+
+.dof-drop span {
+	color: var(--muted);
+	font-size: 0.875rem;
+}
+
+.dof-queue,
+.dof-files {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.dof-item {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 10px 0;
+	border-bottom: 1px solid var(--line);
+	transition: opacity 0.6s;
+}
+
+.dof-item.is-done {
+	opacity: 0.5;
+}
+
+.dof-item-name,
+.dof-file-name {
+	overflow-wrap: anywhere;
+}
+
+.dof-bar {
+	height: 4px;
+	border-radius: 2px;
+	background: var(--line);
+	overflow: hidden;
+}
+
+.dof-bar-fill {
+	display: block;
+	height: 100%;
+	width: 0;
+	background: var(--accent);
+	transition: width 0.2s;
+}
+
+.dof-item.is-error .dof-bar-fill {
+	background: var(--error);
+}
+
+.dof-item-foot,
+.dof-file-foot {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	font-size: 0.875rem;
+	color: var(--muted);
+}
+
+.dof-item.is-error .dof-state {
+	color: var(--error);
+}
+
+.dof-actions {
+	display: flex;
+	gap: 12px;
+	flex-shrink: 0;
+}
+
+.dof-link-button {
+	padding: 4px 0;
+	border: 0;
+	background: none;
+	color: var(--accent);
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.dof-delete {
+	color: var(--error);
+}
+
+/* My files */
+
+.dof-file {
+	display: flex;
+	gap: 12px;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--line);
+}
+
+.dof-thumb {
+	flex: 0 0 88px;
+	height: 88px;
+	border-radius: 6px;
+	background: var(--panel);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+.dof-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.dof-badge {
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	color: var(--muted);
+}
+
+.dof-file-body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.dof-file-meta,
+.dof-empty {
+	color: var(--muted);
+	font-size: 0.875rem;
+}
+
+textarea {
+	width: 100%;
+	padding: 8px 10px;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	background: var(--panel);
+	color: var(--text);
+	font: inherit;
+	font-size: 0.9rem;
+	resize: vertical;
+}
+
+.dof-general textarea {
+	margin-top: 6px;
+}
+
+.dof-saved {
+	color: var(--muted);
+	font-size: 0.875rem;
+}
+
+/* Enlarged picture */
+
+.dof-enlarge {
+	display: block;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: zoom-in;
+}
+
+.dof-viewer {
+	max-width: 100vw;
+	max-height: 100vh;
+	width: 100vw;
+	height: 100vh;
+	margin: 0;
+	padding: 12px;
+	border: 0;
+	background: #000; /* Opaque: the picture alone, its colours true. */
+	color: var(--text);
+	touch-action: pan-y;
+}
+
+.dof-viewer[open] {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+
+.dof-viewer::backdrop {
+	background: transparent;
+}
+
+.dof-viewer figure {
+	user-select: none;
+	-webkit-user-select: none;
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	cursor: zoom-out;
+}
+
+.dof-viewer img {
+	max-width: 100%;
+	max-height: calc(100vh - 150px);
+	object-fit: contain;
+}
+
+.dof-viewer figcaption {
+	max-width: 640px;
+	text-align: center;
+	color: var(--muted);
+	font-size: 0.875rem;
+	overflow-wrap: anywhere;
+}
+
+.dof-viewer-comment {
+	display: block;
+	margin-top: 6px;
+	color: var(--text);
+	font-size: 0.95rem;
+	white-space: pre-line;
+}
+
+.dof-viewer-edit {
+	display: block;
+	width: min(640px, 80vw);
+	margin-top: 8px;
+	font: inherit;
+	font-size: 0.95rem;
+	user-select: text;
+	-webkit-user-select: text;
+	cursor: text;
+}
+
+.dof-viewer-saved {
+	display: block;
+	min-height: 1.2em;
+}
+
+.dof-viewer-nav,
+.dof-viewer-close {
+	flex-shrink: 0;
+	width: 44px;
+	height: 44px;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.12);
+	color: #fff;
+	font: 28px/1 system-ui, sans-serif;
+	cursor: pointer;
+}
+
+.dof-viewer-close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+}
+
+/* On a phone the arrows sit over the picture's edges; swiping works too. */
+@media (max-width: 600px) {
+	.dof-viewer-nav {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		z-index: 1;
+	}
+
+	.dof-viewer-prev {
+		left: 6px;
+	}
+
+	.dof-viewer-next {
+		right: 6px;
+	}
+}
+
+[hidden] {
+	display: none !important;
+}
